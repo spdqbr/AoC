@@ -8,7 +8,7 @@ import java.io.FileWriter;
 
 public class NewYear {
 	public static void main(String[] args) throws Exception {
-		int year = 2025;
+		int year = 2026;
 		int days = 12;
 
 		File srcPath = new File(String.format("./src/com/spdqbr/aoc/y%s/", year));

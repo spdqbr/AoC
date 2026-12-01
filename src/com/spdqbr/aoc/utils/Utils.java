@@ -10,7 +10,10 @@ import java.io.FileWriter;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Map;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -758,5 +761,18 @@ public class Utils {
 			if(a[i] != b[i]) return false;
 		}
 		return true;
+	}
+	
+	public static <K, V extends Comparable<? super V>> List<K> sortByMap( Map<K, V> map){
+		return sortByMap(new ArrayList<K>(map.keySet()), map);
+	}
+	
+	public static <K, V extends Comparable<? super V>> List<K> sortByMap(
+		    List<K> keys,
+		    Map<K, V> map
+		) {
+	    List<K> out = new ArrayList<>(keys);
+	    out.sort(Comparator.comparing(map::get));
+	    return out;
 	}
 }

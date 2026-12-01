@@ -7,3 +7,5 @@ src/com/spdqbr/aoc/Test.java
 python/**/Vars.py
 python/**/Test.py
 **/__pycache__/
+**/*.jar
+commons-math-4.0-beta1
