@@ -1,5 +1,5 @@
 package com.spdqbr.aoc.y2026;
-import java.util.HashMap;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
@@ -19,15 +19,7 @@ public class Day01 extends Solution {
 	}
 	
 	public String part1(String[] input) {
-		final Map<String, Integer> m = new HashMap<>();
-		
-		for(String s : input) {
-			if(!m.containsKey(s)) {
-				m.put(s, 0);
-			}
-			
-			m.put(s, m.get(s)+1);
-		}
+		final Map<String, Integer> m = Utils.tally(Arrays.asList(input));
 		
 		List<String> keys = Utils.sortByMap(m);
 		
@@ -41,16 +33,7 @@ public class Day01 extends Solution {
 	}
 	
 	public String part2(String[] input) {
-		final Map<String, Integer> m = new HashMap<>();
-		
-		
-		for(String s : input) {
-			if(!m.containsKey(s)) {
-				m.put(s, 0);
-			}
-			
-			m.put(s, m.get(s)+1);
-		}
+		final Map<String, Integer> m = Utils.tally(Arrays.asList(input));
 		
 		List<String> keys = Utils.sortByMap(m);
 		

@@ -10,8 +10,9 @@ import java.io.FileWriter;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
+import java.util.Collection;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
@@ -774,5 +775,24 @@ public class Utils {
 	    List<K> out = new ArrayList<>(keys);
 	    out.sort(Comparator.comparing(map::get));
 	    return out;
+	}
+	
+	public static <K> Map<K, Integer> tally(Collection<K> stuff){
+		Map<K, Integer> tally = new HashMap<>();
+		return tally(tally, stuff);
+	}
+	
+	public static <K> Map<K, Integer> tally(Map<K,Integer> tally, Collection<K> stuff){
+		for(K thing : stuff) {
+			if( ! tally.containsKey(thing)) tally.put(thing, 0);
+			tally.put(thing, tally.get(thing)+1);
+		}
+		return tally;
+	}
+	
+	public static List<Character> stringToCharlist(String s){
+		List<Character> out = new ArrayList<>(s.length());
+		for(char c : s.toCharArray()) out.add(c);
+		return out;
 	}
 }

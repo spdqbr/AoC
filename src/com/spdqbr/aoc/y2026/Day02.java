@@ -1,8 +1,10 @@
 package com.spdqbr.aoc.y2026;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
 import com.spdqbr.aoc.Solution;
+import com.spdqbr.aoc.utils.Utils;
 
 public class Day02 extends Solution {
 	public static final int day = 2;
@@ -51,12 +53,9 @@ public class Day02 extends Solution {
 	}
 	
 	public String part2(String[] input) {
-		Map<Character, Integer> program = new HashMap<>();
+		Map<Character, Integer> program = Utils.tally(Utils.stringToCharlist(input[0]));
 		for(char c : PATTERN) {
-			program.put(c, 0);
-		}
-		for(char c : input[0].toCharArray()) {
-			program.put(c, program.get(c)+1);
+			if(!program.containsKey(c)) program.put(c, 0);
 		}
 		
 		int location = 0;
