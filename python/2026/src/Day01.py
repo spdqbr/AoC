@@ -5,7 +5,7 @@ import operator
 part : int = 4
 
 class TodaysSolution(Solution):
-    def part_1(self, data: list[str]) -> None:
+    def part_1(self, data: list[str]) -> int:
         map = {}
         for line in data:
             if not line in map:
@@ -16,9 +16,9 @@ class TodaysSolution(Solution):
         sorted_keys = [ int(key) for key in sorted_dict]
 
         m = reduce(operator.mul, sorted_keys[-3:])
-        print(m)
+        return m
 
-    def part_2(self, data: list[str]) -> None:
+    def part_2(self, data: list[str]) -> int:
         map = {}
         for line in data:
             if not line in map:
@@ -29,7 +29,7 @@ class TodaysSolution(Solution):
         sorted_keys = [ int(key) for key in sorted_dict]
 
         m = reduce(operator.mul, sorted_keys[0:3])
-        print(m)
+        return m
     
 def main(filename: str) -> None:
     today: TodaysSolution = TodaysSolution()
