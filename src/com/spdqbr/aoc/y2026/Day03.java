@@ -1,8 +1,9 @@
 package com.spdqbr.aoc.y2026;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.spdqbr.aoc.Solution;
+import com.spdqbr.aoc.utils.Imaginary;
 
 public class Day03 extends Solution {
 	public static final int day = 3;
@@ -17,62 +18,56 @@ public class Day03 extends Solution {
 	}
 	
 	public String part1(String[] input) {
-		boolean[][] map = new boolean[input.length][input[0].length()];
+		List<Imaginary> trees = new ArrayList<>();
 		for(int row = 0; row < input.length; row++) {
 			for(int col = 0; col < input[row].length(); col++) {
-				map[row][col] = input[row].charAt(col) == '#';
+				if(input[row].charAt(col) == '#') trees.add(new Imaginary(col, row));
 			}
 		}
 		
+		Imaginary vector;
+		Imaginary rotate90 = new Imaginary(0,1);
 		int count = 0;
-		for(int step = 1; step < map.length; step++) {
-			for(int row = 0; row + step < input.length; row++) {
-				for(int col = 0; col + step < input[row].length(); col++) {
-					if(map[row][col] && map[row+step][col] && map[row][col+step] && map[row+step][col+step]) count ++;
+		for(int i = 0; i < trees.size(); i++) {
+			for(int j = i+1; j < trees.size(); j++) {
+				vector = trees.get(j).subtract(trees.get(i));
+				if(vector.real <= 0 || vector.imag < 0) continue;
+				if(vector.imag != 0) continue;
+				vector = vector.mul(rotate90);
+				if(trees.contains(trees.get(i).add(vector))
+				&& trees.contains(trees.get(j).add(vector))){
+					count++;
 				}
 			}
 		}
 		
-		return ""+count;
+		return ""+count;		
 	}
 	
 	public String part2(String[] input) {
-		boolean[][] map = new boolean[input.length][input[0].length()];
+		List<Imaginary> trees = new ArrayList<>();
 		for(int row = 0; row < input.length; row++) {
 			for(int col = 0; col < input[row].length(); col++) {
-				map[row][col] = input[row].charAt(col) == '#';
+				if(input[row].charAt(col) == '#') trees.add(new Imaginary(col, row));
 			}
 		}
 		
-		Set<Set<String>> squares = new HashSet<>();
-		Set<String> square;
-		for(int stepx = 0; stepx < map.length; stepx++) {
-			for(int stepy = 0; stepy < map.length; stepy++) {
-				if(stepx == 0 && stepy ==0) continue;
-				for(int row = 0; row + stepx < input.length; row++) {
-					for(int col = 0; col + stepy < input[row].length(); col++) {
-						try {
-						if(map[row][col]) {
-							square = new HashSet<String>();
-							square.add(row+","+col);
-							if(map[row+stepx][col+stepy]) {
-								square.add((row+stepx)+","+(col+stepy));
-								if(map[row+stepx+stepy][col+stepy-stepx]) {
-									square.add((row+stepx+stepy)+","+(col+stepy-stepx));
-									if(map[row+stepy][col-stepx]) {
-										square.add((row+stepy)+","+(col-stepx));
-										squares.add(square);
-									}
-								}
-							}
-						}
-						}catch(ArrayIndexOutOfBoundsException e) {
-							
-						}
-					}
+		Imaginary vector;
+		Imaginary rotate90 = new Imaginary(0,1);
+		int count = 0;
+		for(int i = 0; i < trees.size(); i++) {
+			for(int j = i+1; j < trees.size(); j++) {
+				vector = trees.get(j).subtract(trees.get(i));
+				if(vector.real <= 0 || vector.imag < 0) continue;
+				vector = vector.mul(rotate90);
+				if(trees.contains(trees.get(i).add(vector))
+				&& trees.contains(trees.get(j).add(vector))){
+//					System.out.println(trees.get(i)+", "+trees.get(j));
+					count++;
 				}
 			}
 		}
-		return ""+squares.size();
+		
+		return ""+count;		
 	}
 }
