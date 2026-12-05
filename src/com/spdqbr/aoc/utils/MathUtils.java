@@ -307,7 +307,21 @@ public class MathUtils extends Utils{
 	 * @return All possible combinations of length choose from list
 	 */
 	public static ArrayList<ArrayList<Object>> combinations(Object[] list, int choose){
-		return combinations(list,choose,null,null);
+		return combinations(list,choose,false, null,null);
+	}
+	
+	/**
+	 * returns an ArrayList of length ncr(list.size(),choose)
+	 * itself containing ArrayLists of length choose.  Each sub ArrayList
+	 * contains a possible combination of choose elements from list.  All possible
+	 * combinations of length n are given.
+	 * @param list
+	 * @param choose
+	 * @param withRepetition
+	 * @return All possible combinations of length choose from list
+	 */
+	public static ArrayList<ArrayList<Object>> combinations(Object[] list, int choose, boolean withRepetition){
+		return combinations(list,choose,withRepetition,null,null);
 	}
 	
 	/**
@@ -315,11 +329,12 @@ public class MathUtils extends Utils{
 	 * 
 	 * @param list The list from which to choose
 	 * @param choose The number of elements to choose from the list
+	 * @param withRepetition
 	 * @param prefix prefix carried for recursion
 	 * @param out prefix carried for recursion
 	 * @return
 	 */
-	public static ArrayList<ArrayList<Object>> combinations(Object[] list, int choose, ArrayList<Object> prefix, ArrayList<ArrayList<Object>> out){
+	public static ArrayList<ArrayList<Object>> combinations(Object[] list, int choose, boolean withRepetition, ArrayList<Object> prefix, ArrayList<ArrayList<Object>> out){
 		if(prefix == null)
 			prefix = new ArrayList<Object>();
 		if(out == null)
@@ -330,7 +345,7 @@ public class MathUtils extends Utils{
 		}
 		for(int i = 0; i<list.length; i++){
 			prefix.add(list[i]);
-			combinations(subArray(list,i+1,list.length),choose-1,prefix,out);
+			combinations(subArray(list,withRepetition?0:i+1,list.length),choose-1,withRepetition,prefix,out);
 			prefix.remove(prefix.size()-1);
 		}
 		return out;
