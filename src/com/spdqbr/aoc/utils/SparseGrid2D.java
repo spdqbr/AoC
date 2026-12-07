@@ -297,4 +297,17 @@ public class SparseGrid2D<T> {
 		grid.get(row).keySet().toArray(out);
 		return out;
 	}
+	
+	public Coord2D<Long> findVal(T val) {
+		Map<Long, T> col;
+		for(long i : grid.keySet()) {
+			col = grid.get(i);
+			for(long j : col.keySet()) {
+				if(col.get(j).equals(val)) {
+					return new Coord2D<Long>(i, j);
+				}
+			}
+		}
+		return null;
+	}
 }
