@@ -150,6 +150,6 @@ public class Fraction extends Number implements Comparable<Number>{
 	}
 	
 	public String toString(){
-		return this.num +" / "+this.den;
+		return this.num +(this.den == 1?"":" / "+this.den);
 	}
 }

@@ -7,6 +7,9 @@ import java.util.Map;
 import java.util.Set;
 
 import com.spdqbr.aoc.Solution;
+import com.spdqbr.aoc.utils.Fraction;
+import com.spdqbr.aoc.utils.LinearEquation;
+import com.spdqbr.aoc.utils.LinearSystem;
 import com.spdqbr.aoc.utils.Pair;
 
 public class Day07 extends Solution {
@@ -17,8 +20,10 @@ public class Day07 extends Solution {
 //		DEBUG = true;
 		(new Day07()).main(year, day, 0);
 		(new Day07()).main(year, day, 1);
-//		(new Day07()).main(year, day, 2);
-//		(new Day07()).main(year, day, 3);
+		DEBUG = true;
+		(new Day07()).main(year, day, 2);
+		DEBUG = false;
+		(new Day07()).main(year, day, 3);
 	}
 	
 	public void add(Map<Long, Map<Long, Set<String>>> grid, long row, long col, String val) {
@@ -66,7 +71,7 @@ public class Day07 extends Solution {
 					col = Long.parseLong(coords[1]);
 				
 					add(grid, row, col, val);
-				}else if(s.contains("from")) {
+				}else if(s.contains(" from ")) {
 					coords = data[2].split(",");
 					x1 = data[4];
 					if((location2 = findVal(grid, x1)) != null) {
@@ -75,7 +80,7 @@ public class Day07 extends Solution {
 					}else {
 						newInstructions.add(s);
 					}
-				}else if(s.contains("between")) {
+				}else if(s.contains(" between ")) {
 					val = data[0];
 					x1 = data[3];
 					x2 = data[5];
@@ -97,6 +102,93 @@ public class Day07 extends Solution {
 	}
 	
 	public String part2(String[] input) {
-		return "";
+		LinearSystem<String> systemRow = new LinearSystem<>();
+		LinearSystem<String> systemCol = new LinearSystem<>();
+		LinearEquation<String> eq;
+		
+		String[] data, coords;
+		String val, x1, x2;
+		long row, col;
+		for(String s : input) {
+			data = s.split(" ");
+			val = data[0];
+			if(s.contains("is at")) {
+				coords = data[3].split(",");
+				row = Long.parseLong(coords[0]);
+				col = Long.parseLong(coords[1]);
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.setResult(row);
+				systemRow.addEquation(eq);
+				
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.setResult(col);
+				systemCol.addEquation(eq);
+			}else if(s.contains(" from ")) {
+				coords = data[2].split(",");
+				x1 = data[4];
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.add(x1, -1);
+				eq.setResult(Long.parseLong(coords[0]));
+				systemRow.addEquation(eq);
+				
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.add(x1, -1);
+				eq.setResult(Long.parseLong(coords[1]));
+				systemCol.addEquation(eq);
+			}else if(s.contains(" between ")) {
+				val = data[0];
+				x1 = data[3];
+				x2 = data[5];
+				
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.add(x1, new Fraction(-1, 2));
+				eq.add(x2, new Fraction(-1, 2));
+				eq.setResult(0);
+				systemRow.addEquation(eq);
+				
+				eq = new LinearEquation<>();
+				eq.add(val, 1);
+				eq.add(x1, new Fraction(-1, 2));
+				eq.add(x2, new Fraction(-1, 2));
+				eq.setResult(0);
+				systemCol.addEquation(eq);
+			}
+		}
+		
+		if(DEBUG) {
+			System.out.println(systemRow);
+			System.out.println("***");
+			System.out.println(systemCol);
+		}
+		
+		systemRow.reducedRowEchelon();
+		systemCol.reducedRowEchelon();
+		
+		if(DEBUG) {
+			System.out.println("");
+			System.out.println(systemRow);
+			System.out.println("***");
+			System.out.println(systemCol);
+		}
+		
+		Fraction r = null, c = null;
+		for(LinearEquation<String> leq : systemRow.system) {
+			if(leq.get("X").equals(Fraction.ONE)) {
+				r = leq.getResult();
+				break;
+			}
+		}
+		for(LinearEquation<String> leq : systemCol.system) {
+			if(leq.get("X").equals(Fraction.ONE)) {
+				c = leq.getResult();
+				break;
+			}
+		}
+		return r+","+c;
 	}
 }
