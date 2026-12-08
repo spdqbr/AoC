@@ -9,12 +9,17 @@ public class NCounter<T> implements Iterable<List<T>> {
 	private int nBits;
 	private List<T> items;
 	
+	public static NCounter<Character> create(String s){
+		List<Character> list = Utils.stringToCharlist(s);
+		return new NCounter<Character>(s.length(), list);
+	}
+	
 	public NCounter(int nBits, List<T> items){
 		this.nBits = nBits;
 		this.items = new ArrayList<>();
 		this.items.addAll(items);
 	}
-
+	
 	@Override
 	public Iterator<List<T>> iterator() {
 		int base = items.size();

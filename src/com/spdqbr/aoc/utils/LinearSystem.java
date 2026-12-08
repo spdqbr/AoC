@@ -5,12 +5,40 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 public class LinearSystem<T> {
 	public List<LinearEquation<T>> system;
+	
+	public static LinearSystem<String> build(long[][] grid){
+		LinearSystem<String> s = new LinearSystem<>();
+		Iterator<String> keyIter = Utils.alphaIter();
+		List<String> keys = new ArrayList<>();
+		
+		int max = 0;
+		for(long[] eq : grid) {
+			if(eq.length > max) max = eq.length;
+		}
+		
+		for(int i = 0; i < max; i++) {
+			keys.add(keyIter.next());
+		}
+		
+		LinearEquation<String> eq;
+		for(long[] eqVals : grid) {
+			eq = new LinearEquation<>();
+			for(int i = 0; i < eqVals.length-1; i++) {
+				eq.add(keys.get(i), eqVals[i]);
+			}
+			eq.setResult(eqVals[eqVals.length-1]);
+			s.addEquation(eq);
+		}
+		
+		return s;
+	}
 	
 	public LinearSystem() {
 		this.system = new ArrayList<LinearEquation<T>>();

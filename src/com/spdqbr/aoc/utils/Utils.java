@@ -13,6 +13,7 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.zip.ZipEntry;
@@ -794,5 +795,42 @@ public class Utils {
 		List<Character> out = new ArrayList<>(s.length());
 		for(char c : s.toCharArray()) out.add(c);
 		return out;
+	}
+	
+	public static String charListToString(List<Character> list) {
+		StringBuilder sb = new StringBuilder();
+		for(char c : list) {
+			sb.append(c);
+		}
+		return sb.toString();
+	}
+	
+	public static Iterator<String> alphaIter(){
+		return new Iterator<String>() {
+		    private long index = 0L;
+
+		    @Override
+		    public boolean hasNext() {
+		        return true;
+		    }
+
+		    @Override
+		    public String next() {
+		        String name = indexToLabel(index);
+		        index++;
+		        return name;
+		    }
+
+		    private String indexToLabel(long n) {
+		        StringBuilder sb = new StringBuilder();
+		        while(n >= 0) {
+		            int r = (int) (n % 26);
+		            sb.append((char) ('A' + r));
+		            n = n/26 -1;
+		        }
+
+		        return sb.reverse().toString();
+		    }
+		};
 	}
 }
